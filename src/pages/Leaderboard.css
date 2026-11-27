@@ -1,0 +1,123 @@
+.leaderboard-page {
+  min-height: 100vh;
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #F8F9FE;
+}
+
+.leaderboard-card {
+  width: 100%;
+  max-width: 950px;
+  padding: 35px;
+  background: white;
+  border-radius: 24px;
+  box-shadow: 0 10px 35px rgba(108, 92, 231, 0.12);
+  text-align: center;
+}
+
+.leaderboard-card h1 {
+  color: #25243A;
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.leaderboard-subtitle {
+  color: #777;
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+.leaderboard-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.leaderboard-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  min-width: 550px;
+}
+
+.leaderboard-table th {
+  background: #6C5CE7;
+  color: white;
+  padding: 16px 12px;
+  font-size: 15px;
+}
+
+.leaderboard-table td {
+  padding: 17px 12px;
+  color: #333;
+  border-bottom: 1px solid #eee;
+  font-size: 15px;
+}
+
+.leaderboard-table tbody tr:hover {
+  background: #f8f7ff;
+}
+
+.leaderboard-table .top-player {
+  background: #f3f0ff;
+  font-weight: 600;
+}
+
+.leaderboard-rank {
+  font-size: 20px !important;
+  font-weight: 700;
+}
+
+.leaderboard-xp {
+  color: #6C5CE7 !important;
+  font-weight: 700;
+}
+
+.leaderboard-error {
+  color: #e74c3c;
+  margin: 20px 0;
+}
+
+.leaderboard-card button {
+  width: 100%;
+  max-width: 300px;
+  padding: 14px;
+  margin: 10px auto 0;
+  border: none;
+  border-radius: 12px;
+  background: #6C5CE7;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.leaderboard-card button:hover {
+  background: #5746d2;
+  transform: translateY(-2px);
+}
+
+.leaderboard-card .leaderboard-home-btn {
+  background: #00B894;
+}
+
+.leaderboard-card .leaderboard-home-btn:hover {
+  background: #009f80;
+}
+
+@media (max-width: 600px) {
+  .leaderboard-card {
+    padding: 25px 15px;
+  }
+
+  .leaderboard-card h1 {
+    font-size: 25px;
+  }
+
+  .leaderboard-table th,
+  .leaderboard-table td {
+    padding: 12px 8px;
+  }
+}
