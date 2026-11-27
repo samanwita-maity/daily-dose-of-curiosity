@@ -165,6 +165,7 @@ function DailyQuiz() {
   }, [timeLeft, selectedAnswer, isQuizComplete, loading, question])
 
   // Save completed quiz result and receive actual XP awarded
+    // Save completed quiz result and receive actual XP awarded
   useEffect(() => {
     if (!isQuizComplete || scoreSaveStarted.current) return
 
@@ -172,20 +173,28 @@ function DailyQuiz() {
 
     async function saveScore() {
       try {
-        setSaveStatus('Saving your score...')
+        setSaveStatus('Checking your login...')
         setAwardedXP(null)
 
+        // Check whether a valid login session exists
         const {
-          data: { user },
-          error: userError,
-        } = await supabase.auth.getUser()
+          data: { session },
+          error: sessionError,
+        } = await supabase.auth.getSession()
 
-        if (userError) throw userError
+        if (sessionError) throw sessionError
 
-        if (!user) {
-          setSaveStatus('Sign in to save your XP.')
+        // Guest mode: show the score and XP, but do not save them
+        if (!session?.user) {
+          setAwardedXP(score)
+          setSaveStatus(
+            'You are playing as a guest. Sign in to save your score and XP! 💜',
+          )
           return
         }
+
+        // Logged-in user: save the result to Supabase
+        setSaveStatus('Saving your score...')
 
         const { data, error } = await supabase.rpc(
           'save_game_score',
