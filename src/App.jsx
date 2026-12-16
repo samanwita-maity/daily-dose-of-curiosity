@@ -37,9 +37,16 @@ function HomePage() {
       {/* NAVIGATION BAR */}
       <nav className="navbar">
 
-        <h2 className="logo">
-          🧠 Daily Dose of Curiosity
-        </h2>
+        <img
+          src="/ddc-logo.png"
+          alt="Daily Dose of Curiosity"
+          className="logo"
+          style={{
+            width: '75px',
+            height: '75px',
+            objectFit: 'contain',
+          }}
+        />
 
         <div className="nav-links">
           <a href="#home">Home</a>
@@ -206,9 +213,20 @@ function HomePage() {
 
       {/* FOOTER */}
       <footer className="footer">
-        <h3>🧠 Daily Dose of Curiosity</h3>
+
+        <img
+          src="/ddc-logo.png"
+          alt="Daily Dose of Curiosity"
+          style={{
+            width: '100px',
+            height: '100px',
+            objectFit: 'contain',
+          }}
+        />
+
         <p>Play. Discover. Grow.</p>
         <p>© 2026 Daily Dose of Curiosity. All rights reserved.</p>
+
       </footer>
 
     </div>
